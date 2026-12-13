@@ -123,8 +123,7 @@ func executeEditFS(ctx context.Context, call fantasy.ToolCall, workDir string, f
 
 	// Generate diff. Both sides use LF, so it shows only the edited lines.
 	normalizedContent := strings.ReplaceAll(content, "\r\n", "\n")
-	normalizedNew := strings.ReplaceAll(newContent, "\r\n", "\n")
-	diff := generateDiff(absPath, normalizedContent, normalizedNew)
+	diff := generateDiff(absPath, normalizedContent, newContent)
 
 	// Build response with fuzzy match indication
 	fuzzyCount := 0
