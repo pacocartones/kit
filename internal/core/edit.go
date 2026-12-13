@@ -234,7 +234,7 @@ func originalOffset(content string, offset int) int {
 	pos := 0
 	for {
 		i := strings.Index(content[pos:], "\r\n")
-		if i < 0 || offset <= i {
+		if i < 0 || offset < i {
 			return pos + offset
 		}
 		pos += i + len("\r\n")
