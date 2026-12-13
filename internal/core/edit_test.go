@@ -691,9 +691,9 @@ func TestExecuteEdit_KeepsLineEndings(t *testing.T) {
 		},
 		{
 			name:    "CRLF file, multi-byte text before the match",
-			content: "﻿ñ€\r\n日本語 😀\r\nline3\r\n",
+			content: "\ufeffñ€\r\n日本語 😀\r\nline3\r\n",
 			edits:   []Edit{{OldText: "line3", NewText: "é"}},
-			want:    "﻿ñ€\r\n日本語 😀\r\né\r\n",
+			want:    "\ufeffñ€\r\n日本語 😀\r\né\r\n",
 		},
 		{
 			name:    "CRLF file, fuzzy match",
