@@ -221,7 +221,7 @@ func applyEdits(content string, edits []replacement) (string, []matchedReplaceme
 // LF if CRLF and LF are equally frequent, or if content has no line ending.
 func lineEnding(content string) string {
 	crlf := strings.Count(content, "\r\n")
-	if lf := strings.Count(content, "\n") - crlf; crlf > lf {
+	if lf := strings.Count(content, "\n") - crlf; crlf >= lf {
 		return "\r\n"
 	}
 	return "\n"
