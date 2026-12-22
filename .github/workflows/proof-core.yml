@@ -1,0 +1,28 @@
+name: Proof core
+on:
+  push:
+    branches: ["pc/kit-*-x10-*"]
+permissions:
+  contents: read
+jobs:
+  proof:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: ubuntu-latest, fd: 10.5.2}
+    name: ${{ matrix.os }} fd=${{ matrix.fd }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@v7
+        with:
+          go-version: "1.27"
+      - name: Install fd
+        if: matrix.fd != 'none'
+        run: cargo install fd-find --locked --version ${{ matrix.fd }}
+      - name: Versions
+        run: fd --version || echo "no fd"; find --version 2>/dev/null | head -1 || true
+      - run: go test -race -count=10 -v -run 'TestFind|TestGrepAndFind' ./internal/core
