@@ -366,7 +366,7 @@ func formatReadText(text string, args readArgs) fantasy.ToolResponse {
 	tr := truncateHead(output, 0, defaultMaxBytes)
 
 	// Add truncation notice. truncateHead can keep fewer lines than lines has.
-	shown := min(len(lines), tr.Kept)
+	shown := tr.Kept
 	if shown < totalLines-offset {
 		tr.Content += fmt.Sprintf("\n[showing lines %d-%d of %d total. Use offset=%d to continue reading]",
 			offset+1, offset+shown, totalLines, offset+shown+1)
