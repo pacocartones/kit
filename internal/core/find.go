@@ -105,7 +105,7 @@ func findWithFd(ctx context.Context, pattern, searchPath string, limit int) (fan
 			fdArgs = append(fdArgs, "--ignore-case")
 		}
 		fdArgs = append(fdArgs, "--full-path")
-		pattern = globQuote(strings.TrimSuffix(filepath.ToSlash(root), "/")) + "/" + pattern
+		pattern = strings.TrimSuffix(filepath.ToSlash(root), "/") + "/" + pattern
 	}
 	fdArgs = append(fdArgs, pattern, ".") // search current or specified path
 
