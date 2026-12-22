@@ -145,7 +145,7 @@ func findWithFind(ctx context.Context, pattern, searchPath string, limit int) (f
 // that is the only directory part: "**/*.json" finds the same files as "*.json".
 func splitFindPattern(pattern string) (string, bool) {
 	if name := strings.TrimPrefix(pattern, "**/"); name != "" && !strings.Contains(name, "/") {
-		return name, false
+		return pattern, false
 	}
 	return pattern, true
 }
