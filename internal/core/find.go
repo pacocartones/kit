@@ -196,7 +196,7 @@ func globToFindRegex(glob string) string {
 			b.WriteString(".*")
 			i++
 		case rest[0] == '*':
-			b.WriteString("[^/]*")
+			b.WriteString(".*")
 		case rest[0] == '?':
 			b.WriteString("[^/]")
 		case rest[0] == '[' && len(rest) > 2 && strings.Contains(rest[2:], "]"):
