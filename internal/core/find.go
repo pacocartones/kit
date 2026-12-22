@@ -94,7 +94,7 @@ func findWithFd(ctx context.Context, pattern, searchPath string, limit int) (fan
 		// the search directory resolved.
 		root, err := filepath.Abs(searchPath)
 		if err == nil {
-			root, err = filepath.EvalSymlinks(root)
+			_, err = filepath.EvalSymlinks(root)
 		}
 		if err != nil {
 			return fantasy.ToolResponse{}, fmt.Errorf("fd failed: %w", err)
