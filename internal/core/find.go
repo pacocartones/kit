@@ -129,7 +129,7 @@ func findWithFind(ctx context.Context, pattern, searchPath string, limit int) (f
 		// In find -path, "*" also matches "/", so use -regex. It matches the
 		// whole path, which starts with searchPath.
 		root := strings.TrimSuffix(searchPath, "/")
-		findArgs = []string{searchPath, "-regex", findRegexQuote(root) + "/" + globToFindRegex(pattern), "-type", "f"}
+		findArgs = []string{searchPath, "-regex", root + "/" + globToFindRegex(pattern), "-type", "f"}
 	}
 
 	res := runCommandBoundedLines(ctx, "find", "", findArgs, limit, defaultMaxBytes, defaultMaxLineLen)
