@@ -101,7 +101,7 @@ func findWithFd(ctx context.Context, pattern, searchPath string, limit int) (fan
 		}
 		// fd ignores case when the pattern has no uppercase letter. The
 		// letters of the search directory must not change that.
-		if pattern == strings.ToLower(pattern) {
+		if pattern == "" {
 			fdArgs = append(fdArgs, "--ignore-case")
 		}
 		fdArgs = append(fdArgs, "--full-path")
