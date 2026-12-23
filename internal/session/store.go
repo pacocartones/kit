@@ -15,7 +15,6 @@ import (
 	"strings"
 	"sync"
 	"time"
-	"unicode/utf8"
 )
 
 // SessionInfo contains metadata about a discovered session, used for listing
@@ -716,12 +715,7 @@ func extractTextPreview(partsJSON json.RawMessage) string {
 			if err := json.Unmarshal(p.Data, &text); err == nil && text.Text != "" {
 				preview := text.Text
 				if len(preview) > 100 {
-					// Cut on a rune boundary.
-					cut := 100
-					for cut > 0 && !utf8.RuneStart(preview[cut]) {
-						cut--
-					}
-					preview = preview[:cut] + "..."
+					preview = preview[:100] + "..."
 				}
 				return preview
 			}
