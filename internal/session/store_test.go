@@ -47,6 +47,46 @@ func TestExtractSessionInfo_LongLine(t *testing.T) {
 	}
 }
 
+// TestExtractSessionInfo_PreviewKeepsWholeCharacters checks that the preview
+// of a long first message never ends in half a character: its 100-byte limit
+// can fall inside a multi-byte one.
+func TestExtractSessionInfo_PreviewKeepsWholeCharacters(t *testing.T) {
+	tests := []struct {
+		name, text, want string
+	}{
+		{"limit inside a two-byte character", strings.Repeat("a", 99) + "é and more", strings.Repeat("a", 99) + "..."},
+		{"limit inside a three-byte character", strings.Repeat("日", 40), strings.Repeat("日", 33) + "..."},
+		{"limit inside a four-byte character", "ab" + strings.Repeat("😀", 30), "ab" + strings.Repeat("😀", 24) + "..."},
+		{"limit between characters", strings.Repeat("é", 60), strings.Repeat("é", 50) + "..."},
+		{"exactly at the limit", strings.Repeat("é", 50), strings.Repeat("é", 50)},
+	}
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			t.Setenv("HOME", t.TempDir())
+
+			tm, err := CreateTreeSession(t.TempDir())
+			if err != nil {
+				t.Fatalf("CreateTreeSession: %v", err)
+			}
+			if _, err := tm.AppendMessage(newTestMessage(tt.text)); err != nil {
+				t.Fatalf("AppendMessage: %v", err)
+			}
+			path := tm.GetFilePath()
+			if err := tm.Close(); err != nil {
+				t.Fatalf("Close: %v", err)
+			}
+
+			info, err := extractSessionInfo(path)
+			if err != nil {
+				t.Fatalf("extractSessionInfo: %v", err)
+			}
+			if info.FirstMessage != tt.want {
+				t.Errorf("FirstMessage = %q, want %q", info.FirstMessage, tt.want)
+			}
+		})
+	}
+}
+
 // TestOpenTreeSession_NoTrailingNewlineAndBlankLines checks the line
 // splitter: blank lines are skipped and a last line without '\n' is still
 // read (it used to need its own code path).
